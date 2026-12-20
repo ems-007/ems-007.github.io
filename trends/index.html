@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mid-market finance trends</title>
+<meta name="claude:search" content="An interactive data dashboard of twelve findings from public U.S. government data on costs, working capital, margins and labor for mid-sized companies. Readers pick a finding, then filter its chart by date range, series, sector or company size and hover for values. Clean datasheet look with a cobalt title strip and line and bar charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#eef0f6);--mut:light-dark(#555b6b,#a3a9ba);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#dfe3ee,#262d44);--strip:#1240e0;
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#6a4ce2,#9887ef);--s5:light-dark(#9aa3b5,#5b6378)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--strip);color:#fff}
+header .in{max-width:1240px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+header b{font:700 18px/1.2 "Space Grotesk",sans-serif}
+header span{font-size:14px;opacity:.85}
+#nav{background:var(--zone);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(16px,calc((100% - 1240px)/2 + 16px))}
+#nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+#nav a[aria-current]{background:var(--strip);color:#fff}
+#nav a:focus-visible,select:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:28px 20px 48px}
+h1{font:700 clamp(28px,4.2vw,46px)/1.08 "Space Grotesk",sans-serif;margin:6px 0 14px;max-width:24ch}
+.intro h1{max-width:30ch}.intro p,.lede{max-width:68ch;color:var(--mut);font-size:17px;margin:0 0 22px}
+.wk{font-size:14px;color:var(--strip);font-weight:600;margin:0}
+:root[data-theme=dark] .wk{color:#8fa8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wk{color:#8fa8ff}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--zone);border-radius:10px;color:var(--ink);text-decoration:none;min-height:140px}
+.card strong{font:600 18px/1.3 "Space Grotesk",sans-serif}.card:hover{background:var(--strip);color:#fff}.card:hover .wk{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0 0 20px}
+.fig{background:var(--zone);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;position:relative}
+.fig b{font:700 32px/1.1 "Space Grotesk",sans-serif}.fig span{font-size:14px}.fig small{font-size:13px;color:var(--mut)}
+.fig .sw{position:absolute;top:16px;right:16px;width:12px;height:12px;border-radius:3px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:10px}
+.controls label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:14px Inter,sans-serif;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:8px;cursor:pointer}
+.chip[aria-pressed=false]{opacity:.45}.chip i,.legend i,.tip i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.chartbox{position:relative}
+#svg{width:100%;display:block}
+.grid{stroke:var(--line);stroke-width:1}.base{stroke:var(--mut);stroke-width:1}.xh{stroke:var(--mut);stroke-dasharray:3 3}
+.ax{fill:var(--mut);font-size:12px}.lab{fill:var(--ink);font-size:13px;font-weight:600}.val{fill:var(--ink);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0/.12);max-width:300px;z-index:2}
+.tip div{display:flex;gap:6px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:8px 0 18px}.legend span{display:flex;align-items:center;gap:6px}.legend .m{color:var(--mut)}
+details{margin:8px 0 14px}summary{cursor:pointer;font-size:14px;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto;max-height:360px;overflow-y:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:var(--bg)}
+.src{font-size:13px;color:var(--mut);max-width:80ch}.src a,footer a{color:inherit}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{background:var(--zone);font-size:13px;color:var(--mut)}footer p{max-width:1240px;margin:auto;padding:18px 20px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="in"><b>Mid-market finance trends</b><span>Public data, explored. Updated December 2026.</span><a href="../" style="color:#fff;margin-left:auto;font-size:14px">← Home</a></div></header>
+<nav id="nav" aria-label="Findings"></nav>
+<main id="main"><p>Loading charts…</p></main>
+<footer><p>Built independently from public U.S. government data: the Bureau of Labor Statistics and SEC EDGAR filings. All figures are aggregates or medians across many companies; no individual company is named or identifiable, and banks are excluded from company comparisons. All data is public and non-confidential. Research and views are my own and do not reflect those of my employer. Not financial or investment advice. <a href="method.html">Method</a></p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

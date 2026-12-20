@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Segal · Data, BI and AI analytics</title>
+<meta name="description" content="Data projects built with AI on public U.S. data: interactive dashboards on costs, cash, margins and labor for mid-sized companies.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#eef0f6);--mut:light-dark(#555b6b,#a3a9ba);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#dfe3ee,#262d44);--strip:#1240e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;font-size:15px}nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav b{font:700 18px "Space Grotesk",sans-serif;margin-right:auto;display:flex;align-items:center}
+.hero{background:var(--strip);color:#fff}
+.hero .wrap{padding-top:56px;padding-bottom:56px;display:grid;gap:18px}
+h1{font:700 clamp(34px,5.5vw,58px)/1.05 "Space Grotesk",sans-serif;margin:0;max-width:18ch}
+.hero p{font-size:19px;max-width:60ch;margin:0;opacity:.92}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:8px;background:#fff;color:#1240e0;font-weight:600;text-decoration:none}
+.btn.o{background:transparent;color:#fff;border:1px solid #fff}
+section{padding:56px 0 8px}
+h2{font:700 30px/1.15 "Space Grotesk",sans-serif;margin:0 0 8px}
+.lede{color:var(--mut);max-width:65ch;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--zone);border-radius:10px;text-decoration:none;min-height:150px}
+.card small{color:#1240e0;font-weight:600;font-size:13px}
+:root .card small{color:light-dark(#1240e0,#8fa8ff)}
+.card strong{font:600 18px/1.3 "Space Grotesk",sans-serif}
+.card:hover,.card:focus-visible{background:var(--strip);color:#fff}.card:hover small,.card:focus-visible small{color:#fff}
+a:focus-visible{outline:3px solid #f47230;outline-offset:2px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.how div{border-top:3px solid var(--strip);padding-top:12px}.how b{font:600 18px "Space Grotesk",sans-serif;display:block;margin-bottom:4px}.how p{margin:0;color:var(--mut);font-size:16px}
+.connect{background:var(--zone);border-radius:12px;padding:28px;margin:56px 0 24px;display:grid;gap:12px}
+.connect .btn{background:var(--strip);color:#fff;width:fit-content}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mut);padding:20px 0 32px}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav style="padding:0 0 24px"><b>Ethan Segal</b><a href="#projects">Data projects</a><a href="#about">About</a><a href="#connect">Connect</a></nav>
+  <h1>Turning public data into clear answers for finance leaders</h1>
+  <p>I'm a data professional who likes to dig into public data and find the trends that matter. In my spare time I test how far AI can take that work: pulling government and SEC data, analyzing it and building interactive dashboards anyone can explore.</p>
+  <div class="btns"><a class="btn" href="trends/">Explore the dashboard</a><a class="btn o" href="#connect">Let's connect</a></div>
+ </div>
+</header>
+<main class="wrap">
+ <section id="projects">
+  <h2>Data projects</h2>
+  <p class="lede">Twelve findings on costs, cash, margins and labor for mid-sized U.S. companies, from Bureau of Labor Statistics data and SEC filings. Each opens an interactive chart with links to its sources.</p>
+  <div class="cards" id="cards"></div>
+ </section>
+ <section id="about">
+  <h2>How this work gets done</h2>
+  <p class="lede">Every project here was researched and built with AI, start to finish. It shows how much faster AI and data analytics can turn raw public data into something a decision-maker can use.</p>
+  <div class="how">
+   <div><b>Public data only</b><p>Government statistics and company filings anyone can access. Nothing private or confidential.</p></div>
+   <div><b>Checkable numbers</b><p>Every chart links to its source series, and the method is published in full.</p></div>
+   <div><b>Built with AI</b><p>AI pulls the data, runs the analysis and builds the dashboards, with me checking the results.</p></div>
+  </div>
+ </section>
+ <div class="connect" id="connect">
+  <h2>Let's connect</h2>
+  <p style="margin:0;color:var(--mut)">I'm always glad to meet people who enjoy data, finance and AI.</p>
+  <a class="btn" id="li" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+ </div>
+</main>
+<footer><div class="wrap">All data is public and non-confidential. Research and views are my own and do not reflect those of my employer. Not financial or investment advice. <a href="trends/method.html">Method and sources</a></div></footer>
+
+<script>
+{
+const F=[["payables","Working capital","Large companies now take longer to pay suppliers. Mid-sized ones pay faster."],["freight","Distribution","Less-than-truckload freight prices are up 77% since 2019, and 22% in the last year."],["physician","Healthcare","Healthcare wages are up 32% since 2019. What physician offices get paid is up 11%."],["insurers","Insurance","Insurance carriers employ fewer people while premium prices keep rising."],["inventory","Manufacturing","Large manufacturers hold 14 more days of inventory than in 2019."],["temp","Workforce","Private-sector jobs are up 5% since 2019. Temp staffing jobs are down 15%."],["liability","Cost lines","Liability insurance prices are up 41% since 2019, well ahead of inflation."],["squeeze","Manufacturing","$500M–$2B manufacturers lost a third of their operating margin."],["accounting","Finance function","Outsourced accounting is getting pricier, and it isn't getting bigger."],["inputs","Manufacturing","Manufacturers' input costs rose 14% in the past year. Their prices rose 11%."],["homecare","Healthcare","Home health jobs are up 24% since 2019, twice the growth of hospital jobs."],["recap","Recap","Mid-sized companies wait 12 days longer to get paid than they take to pay."]];
+document.getElementById("cards").innerHTML=F.map(([id,t,h])=>`<a class="card" href="trends/#${id}"><small>${t}</small><strong>${h}</strong></a>`).join("");
+}
+</script>
+</body>
+</html>

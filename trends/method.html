@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method and sources · Mid-market finance trends</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>:root{color-scheme:light dark}body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;background:light-dark(#fff,#0a0d18);color:light-dark(#111318,#eef0f6)}main{max-width:760px;margin:auto;padding:32px 20px 56px}h1,h2{font-family:"Space Grotesk",sans-serif;line-height:1.15}h1{font-size:38px}h2{font-size:24px;margin-top:36px}a{color:inherit}li{margin:6px 0}small{color:light-dark(#555b6b,#a3a9ba)}</style></head>
+<body><main>
+<p><a href="./">← Dashboard</a> · <a href="../">Home</a></p>
+<h1>Method and sources</h1>
+<p>Everything here uses free, public data. No private, confidential or employer data is used. The research, analysis and dashboard were built with AI and checked against the sources below.</p>
+<h2>Government data</h2>
+<ul>
+<li>Source: U.S. Bureau of Labor Statistics public data API. Producer price indexes, the consumer price index and Current Employment Statistics (jobs and hourly earnings). Seasonally adjusted where available.</li>
+<li>Data pulled December 20, 2026, through November 2026 (some wage series through October 2026). Recent months are preliminary and BLS may revise them.</li>
+<li>Every chart in the dashboard links to its series on FRED (the St. Louis Fed's free republication of BLS data) or on BLS directly. Percent changes are simple: end value ÷ start value − 1.</li>
+</ul>
+<h2>Company data</h2>
+<ul>
+<li>Source: <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR XBRL APIs</a>, annual financial data for U.S.-listed companies for calendar years 2019 and 2025, and each company's industry code.</li>
+<li>Only companies that reported in both years are compared, grouped by 2019 revenue: $50M–$500M, $500M–$2B and $2B+. Results are medians. Groups with fewer than 8 companies are not shown.</li>
+<li>Banks, lenders and securities firms are excluded (industry codes 6000–6299 and 6420–6799). No individual company is named or identifiable.</li>
+<li>Days to collect = receivables ÷ revenue × 365. Days of inventory = inventory ÷ cost of sales × 365. Days to pay = payables ÷ cost of sales × 365. The collect-minus-pay gap is computed for each company, then the median is taken.</li>
+<li>Listed companies are a stand-in for the private mid-market, not a perfect match.</li>
+</ul>
+<h2>Analysis code</h2>
+<p>The Python scripts used to pull and summarize the data are in the <a href="https://github.com/ems-007/ems-007.github.io/tree/main/method">method folder of this site's repository</a>.</p>
+<p><small>Research and views are my own and do not reflect those of my employer. Not financial or investment advice.</small></p>
+</main></body></html>
